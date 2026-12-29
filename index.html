@@ -3,219 +3,433 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paws — Practical Guides for Happy Cats</title>
+  <title>Paws — Practical, Warm Cat Guides</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF6F0;
+      --navy: #14213D;
+      --coral: #F25438;
+      --coral-hover: #DC4327;
+      --cream: #FDF9F3;
       --surface: #FFFFFF;
-      --surface-alt: #F3ECE1;
-      --text: #2C241E;
-      --text-muted: #6E6259;
-      --accent: #C86D51;
-      --accent-hover: #B25A3F;
-      --border: #E8DFD3;
-      --shadow: 0 10px 30px rgba(44, 36, 30, 0.06);
-      --shadow-hover: 0 18px 40px rgba(44, 36, 30, 0.12);
+      --text-dark: #14213D;
+      --text-muted: #525B6D;
+      --border: #EDE5DA;
+      --shadow: 0 12px 32px rgba(20, 33, 61, 0.08);
+      --shadow-hover: 0 18px 42px rgba(20, 33, 61, 0.14);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header {
-      padding: 48px 0 40px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #FDFBF7 0%, var(--bg) 100%);
-    }
-    .logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .logo-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(200, 109, 81, 0.28);
-    }
-    .brand-name {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .welcome-line {
-      max-width: 560px;
+
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      font-size: 1.08rem;
-      color: var(--text-muted);
+      padding: 0 22px;
     }
-    main { padding: 56px 0 80px; min-height: 55vh; }
-    .section-header {
+
+    /* Top Navy Navbar */
+    .topbar {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 18px 0 26px;
+      position: relative;
+    }
+
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
       gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
     }
-    .section-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--text);
+
+    .brand-paw {
+      color: var(--coral);
+      display: flex;
+      align-items: center;
     }
-    .badge-pill {
-      background-color: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 6px 14px;
+
+    .brand-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .nav-pill {
+      background-color: var(--coral);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 22px;
       border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(242, 84, 56, 0.35);
     }
+
+    /* Hero Banner with Wavy Edges */
+    .hero {
+      position: relative;
+      background: linear-gradient(95deg, #F4EFEA 0%, #F4EFEA 46%, rgba(244, 239, 234, 0.72) 64%, rgba(244, 239, 234, 0.1) 100%),
+                  url('https://unsplash.com') right center / cover no-repeat;
+      padding: 64px 0 92px;
+      overflow: hidden;
+    }
+
+    .wave-top, .wave-bottom {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .wave-top { top: -1px; }
+    .wave-top svg { display: block; width: calc(100% + 1.3px); height: 26px; }
+
+    .wave-bottom { bottom: -1px; }
+    .wave-bottom svg { display: block; width: calc(100% + 1.3px); height: 36px; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+    }
+
+    .hero-paw-bg {
+      color: rgba(20, 33, 61, 0.12);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 3.15rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--coral);
+    }
+
+    .hero-subtitle {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--navy);
+      max-width: 340px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .hero-underline {
+      width: 170px;
+      height: 12px;
+    }
+
+    /* Main Store Grid */
+    main {
+      padding: 44px 0 88px;
+      min-height: 45vh;
+    }
+
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 32px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
     }
+
+    /* Horizontal 3D Book Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
+      border-radius: 24px;
+      padding: 22px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 22px;
       box-shadow: var(--shadow);
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
-    .cover-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: var(--surface-alt);
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .book-cover {
+      flex-shrink: 0;
+      width: 146px;
+      aspect-ratio: 3 / 4.1;
+      border-radius: 8px 14px 14px 8px;
       overflow: hidden;
+      position: relative;
+      background: linear-gradient(145deg, #1B2C4E 0%, #0F1A30 100%);
+      box-shadow: -6px 8px 18px rgba(20, 33, 61, 0.22), inset 4px 0 8px rgba(255, 255, 255, 0.14);
     }
-    .cover-wrap img {
+
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 12px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.2));
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .book-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .cover-fallback {
+
+    .book-fallback {
       width: 100%;
       height: 100%;
+      padding: 18px 14px 18px 20px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #F5EBE0 0%, #E8D8C8 100%);
-      color: var(--accent);
-      padding: 20px;
-      text-align: center;
-    }
-    .cover-fallback span {
-      font-family: Georgia, serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-    .card-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .card-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      flex: 1;
-    }
-    .card-footer {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      align-items: center;
+      text-align: center;
+      color: #FFFFFF;
     }
-    .price { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+
+    .book-fallback-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: #FFD166;
+    }
+
+    .book-fallback-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .book-fallback-paw {
+      color: var(--coral);
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
     .btn-buy {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background-color: var(--accent);
+      gap: 9px;
+      background-color: var(--coral);
       color: #FFFFFF;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 12px 22px;
       border-radius: 12px;
-      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(242, 84, 56, 0.3);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      width: fit-content;
     }
+
+    .btn-buy:hover {
+      background-color: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
     .status-box {
       text-align: center;
-      padding: 64px 24px;
+      padding: 56px 24px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 24px;
       color: var(--text-muted);
+      font-weight: 600;
     }
+
+    /* Wavy Navy Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
+      position: relative;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 54px 0 36px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      overflow: hidden;
     }
+
+    .footer-wave {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .footer-wave svg {
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 34px;
+    }
+
+    .footer-paw-left, .footer-paw-right {
+      position: absolute;
+      bottom: 14px;
+      color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .footer-paw-left { left: 6%; transform: rotate(-18deg); }
+    .footer-paw-right { right: 6%; transform: rotate(18deg); }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
     .footer-brand {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .footer-copy {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    @media (max-width: 840px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero {
+        background: linear-gradient(180deg, rgba(244, 239, 234, 0.94) 0%, rgba(244, 239, 234, 0.86) 58%, rgba(244, 239, 234, 0.35) 100%),
+                    url('https://unsplash.com') center bottom / cover no-repeat;
+        padding: 48px 0 180px;
+      }
+      .hero-title { font-size: 2.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 16px; gap: 16px; }
+      .book-cover { width: 118px; }
+      .card-title { font-size: 1.15rem; }
+      .price { font-size: 1.35rem; }
+      .btn-buy { width: 100%; padding: 11px 16px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="logo-wrap">
-        <div class="logo-badge">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-paw">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
           </svg>
-        </div>
-        <h1 class="brand-name">Paws</h1>
-      </div>
-      <p class="welcome-line">Step-by-step PDF guides crafted to solve everyday cat behavior, care, and wellness challenges.</p>
+        </span>
+        <span class="brand-text">Paws</span>
+      </a>
+      <a href="#guides" class="nav-pill">Shop</a>
     </div>
   </header>
 
-  <main>
+  <section class="hero">
+    <div class="wave-top" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0,0 L1200,0 L1200,14 C960,42 740,0 480,22 C260,40 120,10 0,24 Z" fill="#14213D"></path>
+      </svg>
+    </div>
+
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Step-by-Step Cat Guides</h2>
-        <span class="badge-pill" id="guide-count">Loading guides...</span>
+      <div class="hero-content">
+        <div class="hero-paw-bg" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(-18deg);">
+            <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">
+          Paws<br>
+          <span class="hero-highlight">
+            Shop
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M6 12L18 7" stroke="#F25438" stroke-width="4" stroke-linecap="round"/>
+              <path d="M8 20L24 18" stroke="#F25438" stroke-width="4" stroke-linecap="round"/>
+              <path d="M6 28L18 31" stroke="#F25438" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="hero-subtitle">Practical, warm cat guides you can use today.</p>
+        <svg class="hero-underline" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+          <path d="M3 10C55 3 125 3 177 9" stroke="#F25438" stroke-width="4" stroke-linecap="round"/>
+        </svg>
       </div>
+    </div>
+
+    <div class="wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1200 50" preserveAspectRatio="none">
+        <path d="M0,28 C280,56 540,0 840,26 C1020,42 1120,24 1200,16 L1200,50 L0,50 Z" fill="#FDF9F3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <main id="guides">
+    <div class="container">
       <div id="store-container">
         <div class="status-box">Fetching the latest Paws guides...</div>
       </div>
@@ -223,17 +437,34 @@
   </main>
 
   <footer>
-    <div class="container">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1200 45" preserveAspectRatio="none">
+        <path d="M0,0 L1200,0 L1200,18 C920,48 640,4 360,26 C180,40 80,22 0,14 Z" fill="#FDF9F3"></path>
+      </svg>
+    </div>
+
+    <div class="footer-paw-left" aria-hidden="true">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+      </svg>
+    </div>
+    <div class="footer-paw-right" aria-hidden="true">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+      </svg>
+    </div>
+
+    <div class="container footer-inner">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+        <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+      </svg>
       <div class="footer-brand">Paws</div>
-      <p>&copy; <span id="year"></span> Paws. Instant PDF delivery powered by Selar.</p>
+      <p class="footer-copy">&copy; <span id="year"></span> Paws. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pqRrSIFnxcQCiXp92mjrFhQvuvYH_rUrybDzGU0ij8y3iZYa6Xum4k_M9cj1N2F5rQAXhyjl/pub?output=csv";
-
-
-
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pqRrSIFnxcQCiXp92mjrFhQvuvYH_rUrybDzGU0ij8y3iZYa6Xum4k_M9cj1N2F5rQAXhyjl/pub?output=csv";
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -270,26 +501,29 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pq
 
     function createFallbackCover(title) {
       const div = document.createElement("div");
-      div.className = "cover-fallback";
+      div.className = "book-fallback";
       div.innerHTML = `
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
-        </svg>
-        <span>${title || "Paws Guide"}</span>
+        <div>
+          <div class="book-fallback-title">${title || "Paws Guide"}</div>
+          <div class="book-fallback-sub" style="margin-top:6px;">Step-by-Step Guide</div>
+        </div>
+        <div class="book-fallback-paw">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5-.64 1.63.58 3.5 2.33 3.5h5.56c1.75 0 2.97-1.87 2.33-3.5-.8-2.04-2.78-3.5-5.11-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+          </svg>
+        </div>
       `;
       return div;
     }
 
     async function loadProducts() {
       const container = document.getElementById("store-container");
-      const countPill = document.getElementById("guide-count");
       try {
         const response = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
         if (!response.ok) throw new Error("Network error");
         const csvText = await response.text();
         const rows = parseCSV(csvText);
         if (rows.length < 2) {
-          countPill.textContent = "0 Guides";
           container.innerHTML = `<div class="status-box">New guides are coming soon! Check back shortly.</div>`;
           return;
         }
@@ -302,7 +536,6 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pq
           link: headers.indexOf("link")
         };
         const products = rows.slice(1).filter(r => r[idx.title]);
-        countPill.textContent = `${products.length} ${products.length === 1 ? "Guide" : "Guides"} Available`;
         if (products.length === 0) {
           container.innerHTML = `<div class="status-box">New guides are coming soon! Check back shortly.</div>`;
           return;
@@ -314,31 +547,31 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pq
           const description = row[idx.description] || "";
           const price = row[idx.price] || "";
           const imageUrl = row[idx.image] || "";
-          const buyLink = row[idx.link] || "";
+          const buyLink = row[idx.link] || "#";
 
           const card = document.createElement("article");
           card.className = "card";
 
-          const coverWrap = document.createElement("div");
-          coverWrap.className = "cover-wrap";
-          if (imageUrl && imageUrl.startsWith("http")) {
+          const cover = document.createElement("div");
+          cover.className = "book-cover";
+          if (imageUrl && imageUrl.startsWith("http") && !imageUrl.endsWith("unsplash.com")) {
             const img = document.createElement("img");
             img.src = imageUrl;
             img.alt = title;
             img.loading = "lazy";
             img.onerror = () => {
-              coverWrap.innerHTML = "";
-              coverWrap.appendChild(createFallbackCover(title));
+              cover.innerHTML = "";
+              cover.appendChild(createFallbackCover(title));
             };
-            coverWrap.appendChild(img);
+            cover.appendChild(img);
           } else {
-            coverWrap.appendChild(createFallbackCover(title));
+            cover.appendChild(createFallbackCover(title));
           }
 
-          const body = document.createElement("div");
-          body.className = "card-body";
+          const info = document.createElement("div");
+          info.className = "card-info";
 
-          const titleEl = document.createElement("h3");
+          const titleEl = document.createElement("h2");
           titleEl.className = "card-title";
           titleEl.textContent = title;
 
@@ -346,33 +579,34 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pq
           descEl.className = "card-desc";
           descEl.textContent = description;
 
-          const footer = document.createElement("div");
-          footer.className = "card-footer";
-
-          const priceEl = document.createElement("span");
+          const priceEl = document.createElement("div");
           priceEl.className = "price";
           priceEl.textContent = price;
 
           const btn = document.createElement("a");
           btn.className = "btn-buy";
-          btn.href = buyLink || "#";
+          btn.href = buyLink;
           btn.target = "_blank";
           btn.rel = "noopener noreferrer";
-          btn.innerHTML = `Get the Ebook <span aria-hidden="true">&rarr;</span>`;
+          btn.innerHTML = `
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+            Get the Ebook
+          `;
 
-          footer.appendChild(priceEl);
-          footer.appendChild(btn);
-          body.appendChild(titleEl);
-          body.appendChild(descEl);
-          body.appendChild(footer);
-          card.appendChild(coverWrap);
-          card.appendChild(body);
+          info.appendChild(titleEl);
+          info.appendChild(descEl);
+          info.appendChild(priceEl);
+          info.appendChild(btn);
+
+          card.appendChild(cover);
+          card.appendChild(info);
           grid.appendChild(card);
         });
         container.innerHTML = "";
         container.appendChild(grid);
       } catch (err) {
-        countPill.textContent = "Store";
         container.innerHTML = `<div class="status-box">Unable to load guides right now. Please refresh the page.</div>`;
       }
     }
@@ -380,8 +614,6 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pq
   </script>
 </body>
 </html>
-
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vReII60pqRrSIFnxcQCiXp92mjrFhQvuvYH_rUrybDzGU0ij8y3iZYa6Xum4k_M9cj1N2F5rQAXhyjl/pub?output=csv
 
 
 
